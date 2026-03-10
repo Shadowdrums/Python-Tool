@@ -1,67 +1,189 @@
 @echo off
+setlocal EnableExtensions EnableDelayedExpansion
 
-echo Upgrading pip...
-python -m pip install --upgrade pip
+title Windows Sandbox Python Mega Toolkit Installer
 
-echo Installing Scapy...
-python -m pip install scapy
+echo =========================================================
+echo   Windows Sandbox Python Toolkit Installer
+echo   Original libs kept where still useful/current
+echo =========================================================
+echo.
 
-echo Installing NLTK...
-python -m pip install nltk
+REM --- Detect Python robustly ---
+set "PY_CMD="
+set "PY_EXE="
 
-echo Installing PyWifi...
-python -m pip install pywifi
+REM 1) Try Python launcher
+py -3 --version >nul 2>&1
+if %errorlevel%==0 (
+    set "PY_CMD=py -3"
+    goto :python_found
+)
 
-echo Installing Psutil...
-python -m pip install psutil
+REM 2) Try python in PATH
+python --version >nul 2>&1
+if %errorlevel%==0 (
+    set "PY_CMD=python"
+    goto :python_found
+)
 
-echo Installing OpenAI...
-python -m pip install openai
+REM 3) Try common per-user install locations
+if exist "%LOCALAPPDATA%\Programs\Python\Python314\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python314\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing Black...
-python -m pip install black
+if exist "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing Pylite...
-python -m pip install pylite
+if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing Wifi...
-python -m pip install wifi
+if exist "%LOCALAPPDATA%\Programs\Python\Python311\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python311\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing Requests...
-python -m pip install requests
+REM 4) Try stable custom folder if you used the newer installer script
+if exist "%LOCALAPPDATA%\Programs\Python\Python3\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python3\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing other NLTK libraries...
-python -m pip install nltk[all]
+REM 5) Try Program Files locations
+if exist "%ProgramFiles%\Python314\python.exe" (
+    set "PY_EXE=%ProgramFiles%\Python314\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing Zxcvbn...
-python -m pip install zxcvbn
+if exist "%ProgramFiles%\Python313\python.exe" (
+    set "PY_EXE=%ProgramFiles%\Python313\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing BeautifulSoup4...
-python -m pip install beautifulsoup4
+if exist "%ProgramFiles%\Python312\python.exe" (
+    set "PY_EXE=%ProgramFiles%\Python312\python.exe"
+    set "PY_CMD="%PY_EXE%""
+    goto :python_found
+)
 
-echo Installing urllib...
-python -m pip install urllib
+echo [ERROR] Python was not found.
+echo.
+echo Install Python first, or run your Python installer batch before this one.
+echo Common expected path:
+echo   %LOCALAPPDATA%\Programs\Python\Python3\python.exe
+echo.
+pause
+exit /b 1
 
-echo Installing Chatterbot...
-python -m pip install chatterbot
+:python_found
+echo Using Python command: %PY_CMD%
+%PY_CMD% --version
+echo.
 
-echo Installing Numpy...
-python -m pip install numpy
+REM --- Upgrade packaging tools first ---
+echo Upgrading pip, setuptools, and wheel...
+%PY_CMD% -m pip install --upgrade pip setuptools wheel
+if errorlevel 1 goto :fail
 
-echo Installing Cryptography...
-python -m pip install cryptography
+echo.
+echo =========================================================
+echo Installing ORIGINAL retained packages
+echo =========================================================
+call :install scapy
+if errorlevel 1 goto :fail
+call :install nltk
+if errorlevel 1 goto :fail
+call :install pywifi
+if errorlevel 1 goto :fail
+call :install psutil
+if errorlevel 1 goto :fail
+call :install openai
+if errorlevel 1 goto :fail
+call :install black
+if errorlevel 1 goto :fail
+call :install pylite
+if errorlevel 1 goto :fail
+call :install requests
+if errorlevel 1 goto :fail
+call :install zxcvbn
+if errorlevel 1 goto :fail
+call :install beautifulsoup4
+if errorlevel 1 goto :fail
+call :install chatterbot
+if errorlevel 1 goto :fail
+call :install numpy
+if errorlevel 1 goto :fail
+call :install cryptography
+if errorlevel 1 goto :fail
+call :install GPUtil
+if errorlevel 1 goto :fail
+call :install pyttsx3
+if errorlevel 1 goto :fail
+call :install WMI
+if errorlevel 1 goto :fail
+call :install transformers
+if errorlevel 1 goto :fail
 
-echo Installing GPUtil...
-python -m pip install gputil
+echo.
+echo =========================================================
+echo Installing added Windows sandbox / defensive / analysis libs
+echo =========================================================
+call :install urllib3 certifi idna charset-normalizer
+if errorlevel 1 goto :fail
+call :install lxml html5lib soupsieve
+if errorlevel 1 goto :fail
+call :install pyyaml python-dateutil packaging toml tomli
+if errorlevel 1 goto :fail
+call :install pandas tabulate rich colorama openpyxl xlsxwriter matplotlib
+if errorlevel 1 goto :fail
+call :install dnspython netifaces ifaddr pyshark
+if errorlevel 1 goto :fail
+call :install pywin32 pywin32-ctypes comtypes
+if errorlevel 1 goto :fail
+call :install pefile lief yara-python volatility3
+if errorlevel 1 goto :fail
+call :install pycryptodome bcrypt
+if errorlevel 1 goto :fail
+call :install ipython jupyterlab notebook prompt-toolkit
+if errorlevel 1 goto :fail
+call :install pyright ruff isort mypy
+if errorlevel 1 goto :fail
+call :install click tqdm
+if errorlevel 1 goto :fail
 
-echo Installing pyttsx3...
-python -m pip install pyttsx3
+echo.
+echo =========================================================
+echo Downloading common NLTK data
+echo =========================================================
+%PY_CMD% -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4'); nltk.download('averaged_perceptron_tagger')"
 
-echo Installing WMI...
-python -m pip install wmi
+echo.
+echo =========================================================
+echo Installation complete
+echo =========================================================
+pause
+exit /b 0
 
-echo Installing Transformers...
-python -m pip install transformers
+:install
+echo Installing: %*
+%PY_CMD% -m pip install --upgrade %*
+exit /b %errorlevel%
 
-echo Installing qiskit...
-python -m pip install qiskit
+:fail
+echo.
+echo [ERROR] One or more packages failed to install.
+echo Check the last package shown above.
+pause
+exit /b 1
