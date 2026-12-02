@@ -99,26 +99,27 @@ Once Python is installed, you can pull any combination of curated analysis, netw
 | `dev` | `ruff`, `pyright`, `mypy` |
 | `all` | Installs every extra listed above (requires `pip >= 21.2` or `uv`). |
 
-### Installing Toolkit Extras
+### Installing Extras
 
 > ⚠️ **Always quote `".[...]"` in PowerShell** so `[` and `]` aren't interpreted as wildcard globs
+
 > ⚠️**Prefer prebuilt wheels to avoid needing MSVC Build Tools in Sandbox**
 
-#### Using `pip`
+  **Using `pip`**:
 
-```powershell
-py -3 -m pip install --prefer-binary ".[core,reversing]"
-py -3 -m pip install --prefer-binary ".[all]"
-```
+  ```powershell
+  py -3 -m pip install --prefer-binary ".[core,reversing]"
+  py -3 -m pip install --prefer-binary ".[all]"
+  ```
 
-#### Using `uv`
+  **Using `uv`**:
 
-```powershell
-uv pip install --system ".[core,reversing]"
-uv pip install --system ".[all]"
-```
+  ```powershell
+  uv pip install --system ".[core,reversing]"
+  uv pip install --system ".[all]"
+  ```
 
-### Toolkit Notes
+## Notes
 
 * **NLTK corpora (if using `ai`):** Download the current corpus packages after installing:
   ```powershell
