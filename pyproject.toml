@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windows-sandbox-toolkit"
+version = "0.1.0"
+description = "Curated Python toolkit for Windows Sandbox analysis, networking, and development."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+core = [
+    "requests",
+    "beautifulsoup4",
+    "lxml",
+    "html5lib",
+    "pyyaml",
+    "python-dateutil",
+    "packaging",
+    "toml",
+    "psutil",
+    "rich",
+    "colorama",
+    "click",
+    "tqdm",
+    "tabulate",
+]
+
+reversing = [
+    "pefile",
+    "lief",
+    "yara-python",
+    "volatility3",
+    "cryptography",
+    "pycryptodome",
+    "bcrypt",
+    "zxcvbn",
+]
+
+net = [
+    "scapy",
+    "dnspython",
+    "ifaddr",
+    "pyshark",
+]
+
+windows = [
+    "pywin32",
+    "pywin32-ctypes",
+    "comtypes",
+    "WMI",
+    "pyttsx3",
+]
+
+data = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "openpyxl",
+    "xlsxwriter",
+    "ipython",
+    "jupyterlab",
+    "notebook",
+    "prompt-toolkit",
+]
+
+ai = [
+    "openai",
+    "nltk",
+    "transformers",
+]
+
+dev = [
+    "ruff",
+    "pyright",
+    "mypy",
+]
+
+all = [
+    "windows-sandbox-toolkit[core,reversing,net,windows,data,ai,dev]",
+]
+
+[tool.setuptools]
+packages = []
